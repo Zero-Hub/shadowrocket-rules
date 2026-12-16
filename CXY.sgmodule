@@ -16,9 +16,10 @@ tun-excluded-routes = %APPEND% 198.41.192.0/24, 198.41.200.0/24
 台湾节点 = url-test,url=http://www.gstatic.com/generate_204,interval=600,tolerance=50,timeout=5,select=0,policy-regex-filter=🇹🇼|TW|TWN|Taiwan|Taipei|taiwan|台湾|台灣|台北|台中|新北|彰化
 日本节点 = url-test,url=http://www.gstatic.com/generate_204,interval=600,tolerance=50,timeout=5,select=0,policy-regex-filter=🇯🇵|JP|Japan|japan|Tokyo|tokyo|日本|东京|大阪|京日|苏日|沪日|上日|川日|深日|广日
 美国节点 = url-test,url=http://www.gstatic.com/generate_204,interval=600,tolerance=50,timeout=5,select=0,policy-regex-filter=🇺🇸|US|USA|America|america|United States|美国|凤凰城|洛杉矶|西雅图|芝加哥|纽约|沪美
-# AI 组只允许美国/日本/台湾（Claude、OpenAI、Gemini 都支持这三地，香港不在支持名单）
+# AI 组只允许日本/美国/台湾/新加坡（Claude、OpenAI、Gemini 都支持这四地，香港不在支持名单）
 # 默认日本（延迟低），可在小火箭界面里手动切美国/台湾
-AI = select,日本节点,美国节点,台湾节点,policy-select-name=日本节点
+新加坡节点 = url-test,url=http://www.gstatic.com/generate_204,interval=600,tolerance=50,timeout=5,select=0,policy-regex-filter=🇸🇬|SG|Sing|sing|新加坡|狮城|沪新|京新|深新|杭新|广新
+AI = select,日本节点,美国节点,台湾节点,新加坡节点,policy-select-name=日本节点
 
 [Rule]
 # ===== 手写规则（排在主配置前面，优先级最高）=====
@@ -35,12 +36,7 @@ DOMAIN-SUFFIX,bybit.biz,台湾节点
 DOMAIN-SUFFIX,bybit.com,台湾节点
 DOMAIN-SUFFIX,bybitglobal.com,台湾节点
 
-# Cursor 走日本
-DOMAIN-SUFFIX,cursor.com,日本节点
-DOMAIN-SUFFIX,cursor.sh,日本节点
-DOMAIN-SUFFIX,cursorapi.com,日本节点
-DOMAIN-SUFFIX,cursor-cdn.com,日本节点
-DOMAIN-SUFFIX,cursorvm.com,日本节点
+# Cursor 已在 AI 规则集内，走 AI 组（日本/美国/台湾/新加坡），不再单独钉日本
 
 # ===== Meta（独立一块，全部走香港，方便查看）=====
 # AI / Muse / Llama
@@ -69,6 +65,9 @@ RULE-SET,https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/S
 # 零散域名走香港
 DOMAIN-SUFFIX,gstatic.com,香港节点
 DOMAIN-SUFFIX,doubleclick.net,香港节点
+
+# Spotify 走香港
+RULE-SET,https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Spotify/Spotify.list,香港节点
 
 # 直连
 DOMAIN-SUFFIX,oracle.com,DIRECT
