@@ -21,7 +21,6 @@ shadowrocket://install?module=https://raw.githubusercontent.com/Zero-Hub/shadowr
 模块里的规则引用了以下策略组，你的配置里需要有同名分组（lazy_group 配置自带）：
 
 - `香港节点`、`台湾节点`、`日本节点`
-- `AI`、`NETFLIX`、`DISNEY+`、`MAX`、`游戏平台`
 
 如果你的分组名字不一样，把模块里对应的名字改成你的即可，或者在配置里新建同名分组指向你想用的节点。
 
@@ -32,7 +31,7 @@ shadowrocket://install?module=https://raw.githubusercontent.com/Zero-Hub/shadowr
 - **苹果**：大陆官网直连，国际官网和商城走代理。
 - **税务和银行域名**不进代理、不用 Fake IP，网银不受干扰。
 - **Cloudflare Tunnel** 域名和边缘 IP 直连，cloudflared 不进 TUN。
-- **服务规则集**（顺序有讲究，不要调换）：AI、YouTube / Spotify / GitHub 走香港，Netflix / Disney / HBO / 游戏保持原分组，微软直连放最后。
+- 其余流量（AI、YouTube、微软等）不在模块里管，交给主配置（如 lazy_group）自己的分流。
 
 ## 更新
 
@@ -40,4 +39,5 @@ shadowrocket://install?module=https://raw.githubusercontent.com/Zero-Hub/shadowr
 
 ## 更新日志
 
+- **2026-12-16**：移除整服务规则集块（AI / YouTube / Spotify / GitHub / Netflix / Disney / HBO / 游戏 / 微软直连），这些回到主配置分流，模块只保留手写规则。
 - **2026-12-16**：首个分享版。Meta 规则独立成块并补齐 threads.com / threads.net、llama.com、mapillary.com、react.dev、metaaivm.com。

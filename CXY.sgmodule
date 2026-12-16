@@ -1,5 +1,5 @@
 #!name=CXY 自定义规则（分享版）
-#!desc=个人分流规则分享版，更新于 2026-12-16。需要配置里有：香港节点、台湾节点、日本节点、AI、NETFLIX、DISNEY+、MAX、游戏平台 策略组（lazy_group 配置自带）
+#!desc=个人分流规则分享版，更新于 2026-12-16。需要配置里有：香港节点、台湾节点、日本节点 策略组（lazy_group 配置自带）
 
 [General]
 update-url = https://raw.githubusercontent.com/Zero-Hub/shadowrocket-rules/main/CXY.sgmodule
@@ -10,7 +10,7 @@ skip-proxy = %APPEND% *.argotunnel.com, *.cftunnel.com, *.cfargotunnel.com, *.ch
 tun-excluded-routes = %APPEND% 198.41.192.0/24, 198.41.200.0/24
 
 [Rule]
-# ===== 一、手写规则（排在最前，优先级最高）=====
+# ===== 手写规则（排在主配置前面，优先级最高）=====
 
 # 苹果：大陆官网直连，国际官网和商城走代理
 DOMAIN-SUFFIX,apple.com.cn,DIRECT
@@ -52,7 +52,7 @@ DOMAIN-SUFFIX,workplace.com,香港节点
 DOMAIN-SUFFIX,mapillary.com,香港节点
 DOMAIN-SUFFIX,react.dev,香港节点
 # Meta 全家规则集兜底（Facebook/IG/WhatsApp 的 CDN、短链、IP 段等长尾都在里面；
-# 与上面手写域名重复是故意的，方便查看，命中顺序不影响结果；仍排在 AI 规则集前面）
+# 与上面手写域名重复是故意的，方便查看，命中顺序不影响结果）
 RULE-SET,https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Facebook/Facebook.list,香港节点
 
 # 零散域名走香港
@@ -73,22 +73,3 @@ DOMAIN-SUFFIX,cftunnel.com,DIRECT
 DOMAIN-SUFFIX,cfargotunnel.com,DIRECT
 DOMAIN-SUFFIX,trycloudflare.com,DIRECT
 DOMAIN-SUFFIX,cloudflareaccess.com,DIRECT
-
-# ===== 二、整个服务的规则集（顺序不要动）=====
-
-# AI 保持原分组（Meta 已独立成块并排在前面；AI 要排在 GitHub 和微软前面，否则 Copilot 等会被它们截走）
-RULE-SET,https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/AI/AI.list,AI
-# YouTube、Spotify、GitHub 走香港
-RULE-SET,https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/YouTube/YouTube.list,香港节点
-RULE-SET,https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Spotify/Spotify.list,香港节点
-RULE-SET,https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/GitHub/GitHub.list,香港节点
-
-# 以下五行保持原分组，只为排在微软前面：它们有个别域名落在微软列表的大后缀里
-RULE-SET,https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Netflix/Netflix.list,NETFLIX
-RULE-SET,https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Disney/Disney.list,DISNEY+
-RULE-SET,https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/HBO/HBO.list,MAX
-RULE-SET,https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Epic/Epic.list,游戏平台
-RULE-SET,https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Game/Game.list,游戏平台
-
-# 微软直连（必须是最后一行）
-RULE-SET,https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Microsoft/Microsoft.list,DIRECT
