@@ -27,7 +27,7 @@ shadowrocket://install?module=https://raw.githubusercontent.com/Zero-Hub/shadowr
 - **苹果**：大陆官网直连，国际官网和商城走代理。
 - **税务和银行域名**不进代理、不用 Fake IP，网银不受干扰。
 - **Cloudflare Tunnel** 域名和边缘 IP 直连，cloudflared 不进 TUN。
-- **AI自动组只允许日本/美国/台湾/新加坡**（默认日本）：Claude、OpenAI、Gemini 都支持这四地，香港不在支持名单；模块内 AI 规则集直接指向 AI自动组。
+- **AI自动组只允许日本/台湾/新加坡/美国（按延迟排，美国最后）**（默认日本）：Claude、OpenAI、Gemini 都支持这四地，香港不在支持名单；模块内 AI 规则集直接指向 AI自动组。
 - 其余流量（YouTube、微软等）不在模块里管，交给主配置（如 lazy_group）自己的分流。
 
 ## 更新
