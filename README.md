@@ -27,7 +27,7 @@ shadowrocket://install?module=https://raw.githubusercontent.com/Zero-Hub/shadowr
 - **苹果**：大陆官网直连，国际官网和商城走代理。
 - **税务和银行域名**不进代理、不用 Fake IP，网银不受干扰。
 - **Cloudflare Tunnel** 域名和边缘 IP 直连，cloudflared 不进 TUN。
-- **AI自动组只允许日本/台湾/新加坡/美国（按延迟排，美国最后）**（默认日本）：Claude、OpenAI、Gemini 都支持这四地，香港不在支持名单；模块内 AI 规则集直接指向 AI自动组。
+- **AI自动组只允许日本/台湾/新加坡/美国（按延迟排，美国最后）**（url-test 自动选延迟最低地区）：Claude、OpenAI、Gemini 都支持这四地，香港不在支持名单；模块内 AI 规则集直接指向 AI自动组。
 - 其余流量（YouTube、微软等）不在模块里管，交给主配置（如 lazy_group）自己的分流。
 
 ## 更新
@@ -38,6 +38,6 @@ shadowrocket://install?module=https://raw.githubusercontent.com/Zero-Hub/shadowr
 
 - **2026-12-16**：模块重定义同名分组被忽略，改用香港自动/AI自动等新分组名，tolerance 与 AI 限制才真正生效。
 - **2026-12-16**：删除 Cursor 单独走日本的手写规则（已在 AI 规则集内）；Spotify 改走香港；新加坡加入 AI 组选项。
-- **2026-12-16**：地区组 tolerance 改为 50 避免出口 IP 频繁变；AI 组限制为日本/美国/台湾（默认日本）。
+- **2026-12-16**：地区组 tolerance 改为 50 避免出口 IP 频繁变；AI 组限制为日本/美国/台湾（url-test 自动选延迟最低地区）。
 - **2026-12-16**：移除整服务规则集块（AI / YouTube / Spotify / GitHub / Netflix / Disney / HBO / 游戏 / 微软直连），这些回到主配置分流，模块只保留手写规则。
 - **2026-12-16**：首个分享版。Meta 规则独立成块并补齐 threads.com / threads.net、llama.com、mapillary.com、react.dev、metaaivm.com。

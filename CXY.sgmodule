@@ -17,9 +17,9 @@ tun-excluded-routes = %APPEND% 198.41.192.0/24, 198.41.200.0/24
 日本自动 = url-test,url=http://www.gstatic.com/generate_204,interval=600,tolerance=50,timeout=5,select=0,policy-regex-filter=🇯🇵|JP|Japan|japan|Tokyo|tokyo|日本|东京|大阪|京日|苏日|沪日|上日|川日|深日|广日
 美国自动 = url-test,url=http://www.gstatic.com/generate_204,interval=600,tolerance=50,timeout=5,select=0,policy-regex-filter=🇺🇸|US|USA|America|america|United States|美国|凤凰城|洛杉矶|西雅图|芝加哥|纽约|沪美
 # AI自动组只允许日本/台湾/新加坡/美国（按延迟从低到高排，美国最后）（Claude、OpenAI、Gemini 都支持这四地，香港不在支持名单）
-# 默认日本（延迟低），可在小火箭界面里手动切
+# url-test 自动选延迟最低的地区（模块分组不在界面显示，无法手动切，所以用自动）
 新加坡自动 = url-test,url=http://www.gstatic.com/generate_204,interval=600,tolerance=50,timeout=5,select=0,policy-regex-filter=🇸🇬|SG|Sing|sing|新加坡|狮城|沪新|京新|深新|杭新|广新
-AI自动 = select,日本自动,台湾自动,新加坡自动,美国自动,policy-select-name=日本自动
+AI自动 = url-test,日本自动,台湾自动,新加坡自动,美国自动,url=http://www.gstatic.com/generate_204,interval=600,tolerance=50,timeout=5,select=0
 
 [Rule]
 # ===== 手写规则（排在主配置前面，优先级最高）=====
