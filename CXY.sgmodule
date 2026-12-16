@@ -20,6 +20,8 @@ tun-excluded-routes = %APPEND% 198.41.192.0/24, 198.41.200.0/24
 # url-test 自动选延迟最低的地区（模块分组不在界面显示，无法手动切，所以用自动）
 新加坡自动 = url-test,url=http://www.gstatic.com/generate_204,interval=600,tolerance=50,timeout=5,select=0,policy-regex-filter=🇸🇬|SG|Sing|sing|新加坡|狮城|沪新|京新|深新|杭新|广新
 AI自动 = url-test,日本自动,台湾自动,新加坡自动,美国自动,url=http://www.gstatic.com/generate_204,interval=600,tolerance=50,timeout=5,select=0
+# 香港兜底：香港节点全挂时自动切美国（自建节点延迟大但稳定），平时不走美国
+香港兜底 = fallback,香港自动,美国自动,url=http://www.gstatic.com/generate_204,interval=600,timeout=5,select=0
 
 [Rule]
 # ===== 手写规则（排在主配置前面，优先级最高）=====
@@ -40,45 +42,45 @@ DOMAIN-SUFFIX,bybitglobal.com,台湾自动
 
 # ===== Meta（独立一块，全部走香港，方便查看）=====
 # AI / Muse / Llama
-DOMAIN-SUFFIX,meta.ai,香港自动
-DOMAIN-SUFFIX,muse.ai,香港自动
-DOMAIN-SUFFIX,metaaivm.com,香港自动
-DOMAIN-SUFFIX,llama.com,香港自动
+DOMAIN-SUFFIX,meta.ai,香港兜底
+DOMAIN-SUFFIX,muse.ai,香港兜底
+DOMAIN-SUFFIX,metaaivm.com,香港兜底
+DOMAIN-SUFFIX,llama.com,香港兜底
 # 社交：Facebook / Instagram / Threads / WhatsApp / Messenger
-DOMAIN-SUFFIX,facebook.com,香港自动
-DOMAIN-SUFFIX,instagram.com,香港自动
-DOMAIN-SUFFIX,threads.com,香港自动
-DOMAIN-SUFFIX,threads.net,香港自动
-DOMAIN-SUFFIX,whatsapp.com,香港自动
-DOMAIN-SUFFIX,whatsapp.net,香港自动
-DOMAIN-SUFFIX,messenger.com,香港自动
+DOMAIN-SUFFIX,facebook.com,香港兜底
+DOMAIN-SUFFIX,instagram.com,香港兜底
+DOMAIN-SUFFIX,threads.com,香港兜底
+DOMAIN-SUFFIX,threads.net,香港兜底
+DOMAIN-SUFFIX,whatsapp.com,香港兜底
+DOMAIN-SUFFIX,whatsapp.net,香港兜底
+DOMAIN-SUFFIX,messenger.com,香港兜底
 # 公司 / 硬件 / 其他（Quest、Horizon、AI 眼镜都在 meta.com 下）
-DOMAIN-SUFFIX,meta.com,香港自动
-DOMAIN-SUFFIX,oculus.com,香港自动
-DOMAIN-SUFFIX,workplace.com,香港自动
-DOMAIN-SUFFIX,mapillary.com,香港自动
-DOMAIN-SUFFIX,react.dev,香港自动
+DOMAIN-SUFFIX,meta.com,香港兜底
+DOMAIN-SUFFIX,oculus.com,香港兜底
+DOMAIN-SUFFIX,workplace.com,香港兜底
+DOMAIN-SUFFIX,mapillary.com,香港兜底
+DOMAIN-SUFFIX,react.dev,香港兜底
 # Meta 全家规则集兜底（Facebook/IG/WhatsApp 的 CDN、短链、IP 段等长尾都在里面；
 # 与上面手写域名重复是故意的，方便查看，命中顺序不影响结果）
-RULE-SET,https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Facebook/Facebook.list,香港自动
+RULE-SET,https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Facebook/Facebook.list,香港兜底
 
 # 零散域名走香港
-DOMAIN-SUFFIX,gstatic.com,香港自动
-DOMAIN-SUFFIX,doubleclick.net,香港自动
+DOMAIN-SUFFIX,gstatic.com,香港兜底
+DOMAIN-SUFFIX,doubleclick.net,香港兜底
 
 # AI 全部走 AI自动组（日本/美国/台湾/新加坡，默认日本；含 Claude/ChatGPT/Cursor 等）
 RULE-SET,https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/AI/AI.list,AI自动
 
 # GitHub / Cloudflare 钉香港（不随首页节点跑；Copilot 已被上面 AI 规则集先截走）
-RULE-SET,https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/GitHub/GitHub.list,香港自动
-DOMAIN-SUFFIX,cloudflare.com,香港自动
-DOMAIN-SUFFIX,workers.dev,香港自动
-DOMAIN-SUFFIX,pages.dev,香港自动
-DOMAIN-SUFFIX,cloudflareinsights.com,香港自动
-DOMAIN-SUFFIX,cloudflarestatus.com,香港自动
+RULE-SET,https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/GitHub/GitHub.list,香港兜底
+DOMAIN-SUFFIX,cloudflare.com,香港兜底
+DOMAIN-SUFFIX,workers.dev,香港兜底
+DOMAIN-SUFFIX,pages.dev,香港兜底
+DOMAIN-SUFFIX,cloudflareinsights.com,香港兜底
+DOMAIN-SUFFIX,cloudflarestatus.com,香港兜底
 
 # Spotify 走香港
-RULE-SET,https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Spotify/Spotify.list,香港自动
+RULE-SET,https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Spotify/Spotify.list,香港兜底
 
 # 直连
 DOMAIN-SUFFIX,oracle.com,DIRECT
