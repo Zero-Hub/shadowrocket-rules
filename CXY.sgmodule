@@ -69,6 +69,14 @@ DOMAIN-SUFFIX,doubleclick.net,香港自动
 # AI 全部走 AI自动组（日本/美国/台湾/新加坡，默认日本；含 Claude/ChatGPT/Cursor 等）
 RULE-SET,https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/AI/AI.list,AI自动
 
+# GitHub / Cloudflare 钉香港（不随首页节点跑；Copilot 已被上面 AI 规则集先截走）
+RULE-SET,https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/GitHub/GitHub.list,香港自动
+DOMAIN-SUFFIX,cloudflare.com,香港自动
+DOMAIN-SUFFIX,workers.dev,香港自动
+DOMAIN-SUFFIX,pages.dev,香港自动
+DOMAIN-SUFFIX,cloudflareinsights.com,香港自动
+DOMAIN-SUFFIX,cloudflarestatus.com,香港自动
+
 # Spotify 走香港
 RULE-SET,https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Spotify/Spotify.list,香港自动
 
