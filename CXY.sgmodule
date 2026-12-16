@@ -1,5 +1,5 @@
 #!name=CXY 自定义规则（分享版）
-#!desc=个人分流规则分享版，更新于 2026-12-16。地区组与 AI 组在模块内定义，配合 lazy_group 配置使用
+#!desc=个人分流规则分享版，更新于 2026-12-16。地区自动组与 AI自动组在模块内定义，配合 lazy_group 配置使用
 
 [General]
 update-url = https://raw.githubusercontent.com/Zero-Hub/shadowrocket-rules/main/CXY.sgmodule
@@ -10,16 +10,16 @@ skip-proxy = %APPEND% *.argotunnel.com, *.cftunnel.com, *.cfargotunnel.com, *.ch
 tun-excluded-routes = %APPEND% 198.41.192.0/24, 198.41.200.0/24
 
 [Proxy Group]
-# 覆盖主配置的地区组：tolerance 从 0 改为 50，避免延迟接近的节点来回跳、出口 IP 频繁变
-# （每 10 分钟测一次，只有新节点快 50ms 以上才切换）
-香港节点 = url-test,url=http://www.gstatic.com/generate_204,interval=600,tolerance=50,timeout=5,select=0,policy-regex-filter=🇭🇰|HK|Hong|hong|香港|深港|沪港|京港|港
-台湾节点 = url-test,url=http://www.gstatic.com/generate_204,interval=600,tolerance=50,timeout=5,select=0,policy-regex-filter=🇹🇼|TW|TWN|Taiwan|Taipei|taiwan|台湾|台灣|台北|台中|新北|彰化
-日本节点 = url-test,url=http://www.gstatic.com/generate_204,interval=600,tolerance=50,timeout=5,select=0,policy-regex-filter=🇯🇵|JP|Japan|japan|Tokyo|tokyo|日本|东京|大阪|京日|苏日|沪日|上日|川日|深日|广日
-美国节点 = url-test,url=http://www.gstatic.com/generate_204,interval=600,tolerance=50,timeout=5,select=0,policy-regex-filter=🇺🇸|US|USA|America|america|United States|美国|凤凰城|洛杉矶|西雅图|芝加哥|纽约|沪美
-# AI 组只允许日本/美国/台湾/新加坡（Claude、OpenAI、Gemini 都支持这四地，香港不在支持名单）
-# 默认日本（延迟低），可在小火箭界面里手动切美国/台湾
-新加坡节点 = url-test,url=http://www.gstatic.com/generate_204,interval=600,tolerance=50,timeout=5,select=0,policy-regex-filter=🇸🇬|SG|Sing|sing|新加坡|狮城|沪新|京新|深新|杭新|广新
-AI = select,日本节点,美国节点,台湾节点,新加坡节点,policy-select-name=日本节点
+# 模块内新建地区组（模块重定义主配置同名分组会被忽略，所以用新名字）：tolerance=50
+# 每 10 分钟测一次，只有新节点快 50ms 以上才切换，避免出口 IP 频繁变
+香港自动 = url-test,url=http://www.gstatic.com/generate_204,interval=600,tolerance=50,timeout=5,select=0,policy-regex-filter=🇭🇰|HK|Hong|hong|香港|深港|沪港|京港|港
+台湾自动 = url-test,url=http://www.gstatic.com/generate_204,interval=600,tolerance=50,timeout=5,select=0,policy-regex-filter=🇹🇼|TW|TWN|Taiwan|Taipei|taiwan|台湾|台灣|台北|台中|新北|彰化
+日本自动 = url-test,url=http://www.gstatic.com/generate_204,interval=600,tolerance=50,timeout=5,select=0,policy-regex-filter=🇯🇵|JP|Japan|japan|Tokyo|tokyo|日本|东京|大阪|京日|苏日|沪日|上日|川日|深日|广日
+美国自动 = url-test,url=http://www.gstatic.com/generate_204,interval=600,tolerance=50,timeout=5,select=0,policy-regex-filter=🇺🇸|US|USA|America|america|United States|美国|凤凰城|洛杉矶|西雅图|芝加哥|纽约|沪美
+# AI自动组只允许日本/美国/台湾/新加坡（Claude、OpenAI、Gemini 都支持这四地，香港不在支持名单）
+# 默认日本（延迟低），可在小火箭界面里手动切
+新加坡自动 = url-test,url=http://www.gstatic.com/generate_204,interval=600,tolerance=50,timeout=5,select=0,policy-regex-filter=🇸🇬|SG|Sing|sing|新加坡|狮城|沪新|京新|深新|杭新|广新
+AI自动 = select,日本自动,美国自动,台湾自动,新加坡自动,policy-select-name=日本自动
 
 [Rule]
 # ===== 手写规则（排在主配置前面，优先级最高）=====
@@ -31,43 +31,46 @@ DOMAIN,www.apple.com,PROXY
 DOMAIN-SUFFIX,store.apple.com,PROXY
 
 # Bybit 走台湾
-DOMAIN-SUFFIX,byd3c3.com,台湾节点
-DOMAIN-SUFFIX,bybit.biz,台湾节点
-DOMAIN-SUFFIX,bybit.com,台湾节点
-DOMAIN-SUFFIX,bybitglobal.com,台湾节点
+DOMAIN-SUFFIX,byd3c3.com,台湾自动
+DOMAIN-SUFFIX,bybit.biz,台湾自动
+DOMAIN-SUFFIX,bybit.com,台湾自动
+DOMAIN-SUFFIX,bybitglobal.com,台湾自动
 
-# Cursor 已在 AI 规则集内，走 AI 组（日本/美国/台湾/新加坡），不再单独钉日本
+# Cursor 在 AI 规则集内，走 AI自动组，不再单独钉日本
 
 # ===== Meta（独立一块，全部走香港，方便查看）=====
 # AI / Muse / Llama
-DOMAIN-SUFFIX,meta.ai,香港节点
-DOMAIN-SUFFIX,muse.ai,香港节点
-DOMAIN-SUFFIX,metaaivm.com,香港节点
-DOMAIN-SUFFIX,llama.com,香港节点
+DOMAIN-SUFFIX,meta.ai,香港自动
+DOMAIN-SUFFIX,muse.ai,香港自动
+DOMAIN-SUFFIX,metaaivm.com,香港自动
+DOMAIN-SUFFIX,llama.com,香港自动
 # 社交：Facebook / Instagram / Threads / WhatsApp / Messenger
-DOMAIN-SUFFIX,facebook.com,香港节点
-DOMAIN-SUFFIX,instagram.com,香港节点
-DOMAIN-SUFFIX,threads.com,香港节点
-DOMAIN-SUFFIX,threads.net,香港节点
-DOMAIN-SUFFIX,whatsapp.com,香港节点
-DOMAIN-SUFFIX,whatsapp.net,香港节点
-DOMAIN-SUFFIX,messenger.com,香港节点
+DOMAIN-SUFFIX,facebook.com,香港自动
+DOMAIN-SUFFIX,instagram.com,香港自动
+DOMAIN-SUFFIX,threads.com,香港自动
+DOMAIN-SUFFIX,threads.net,香港自动
+DOMAIN-SUFFIX,whatsapp.com,香港自动
+DOMAIN-SUFFIX,whatsapp.net,香港自动
+DOMAIN-SUFFIX,messenger.com,香港自动
 # 公司 / 硬件 / 其他（Quest、Horizon、AI 眼镜都在 meta.com 下）
-DOMAIN-SUFFIX,meta.com,香港节点
-DOMAIN-SUFFIX,oculus.com,香港节点
-DOMAIN-SUFFIX,workplace.com,香港节点
-DOMAIN-SUFFIX,mapillary.com,香港节点
-DOMAIN-SUFFIX,react.dev,香港节点
+DOMAIN-SUFFIX,meta.com,香港自动
+DOMAIN-SUFFIX,oculus.com,香港自动
+DOMAIN-SUFFIX,workplace.com,香港自动
+DOMAIN-SUFFIX,mapillary.com,香港自动
+DOMAIN-SUFFIX,react.dev,香港自动
 # Meta 全家规则集兜底（Facebook/IG/WhatsApp 的 CDN、短链、IP 段等长尾都在里面；
 # 与上面手写域名重复是故意的，方便查看，命中顺序不影响结果）
-RULE-SET,https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Facebook/Facebook.list,香港节点
+RULE-SET,https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Facebook/Facebook.list,香港自动
 
 # 零散域名走香港
-DOMAIN-SUFFIX,gstatic.com,香港节点
-DOMAIN-SUFFIX,doubleclick.net,香港节点
+DOMAIN-SUFFIX,gstatic.com,香港自动
+DOMAIN-SUFFIX,doubleclick.net,香港自动
+
+# AI 全部走 AI自动组（日本/美国/台湾/新加坡，默认日本；含 Claude/ChatGPT/Cursor 等）
+RULE-SET,https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/AI/AI.list,AI自动
 
 # Spotify 走香港
-RULE-SET,https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Spotify/Spotify.list,香港节点
+RULE-SET,https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Spotify/Spotify.list,香港自动
 
 # 直连
 DOMAIN-SUFFIX,oracle.com,DIRECT
