@@ -79,6 +79,9 @@ DOMAIN-SUFFIX,pages.dev,香港兜底
 DOMAIN-SUFFIX,cloudflareinsights.com,香港兜底
 DOMAIN-SUFFIX,cloudflarestatus.com,香港兜底
 
+# YouTube 走香港兜底
+RULE-SET,https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/YouTube/YouTube.list,香港兜底
+
 # Spotify 走香港
 RULE-SET,https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Spotify/Spotify.list,香港兜底
 
