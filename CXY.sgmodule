@@ -1,5 +1,5 @@
 #!name=CXY 自定义规则（分享版）
-#!desc=个人分流规则分享版，更新于 2026-12-16。地区自动组与 AI自动组在模块内定义，配合 lazy_group 配置使用
+#!desc=个人分流规则分享版，更新于 2026-12-17。地区自动组与 AI自动组在模块内定义，配合 lazy_group 配置使用
 
 [General]
 update-url = https://raw.githubusercontent.com/Zero-Hub/shadowrocket-rules/main/CXY.sgmodule
@@ -67,6 +67,20 @@ RULE-SET,https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/S
 # 零散域名走香港
 DOMAIN-SUFFIX,gstatic.com,香港兜底
 DOMAIN-SUFFIX,doubleclick.net,香港兜底
+
+# Google 账号层走美国自动（账号/条款/Play/付款/Gemini 与美区 Play 和付款资料对齐，
+# 减少账号关联地区漂移；YouTube、Gmail 等日常流量不在此列，维持原分流保速度。
+# 排在 AI 规则集前面，Gemini/AI Studio 先被这里截走，不走 AI自动的日本）
+DOMAIN,accounts.google.com,美国自动
+DOMAIN,myaccount.google.com,美国自动
+DOMAIN,policies.google.com,美国自动
+DOMAIN,play.google.com,美国自动
+DOMAIN,pay.google.com,美国自动
+DOMAIN,payments.google.com,美国自动
+DOMAIN,wallet.google.com,美国自动
+DOMAIN,one.google.com,美国自动
+DOMAIN,gemini.google.com,美国自动
+DOMAIN,aistudio.google.com,美国自动
 
 # AI 全部走 AI自动组（日本/美国/台湾/新加坡，默认日本；含 Claude/ChatGPT/Cursor 等）
 RULE-SET,https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/AI/AI.list,AI自动
